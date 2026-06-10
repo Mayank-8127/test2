@@ -59,6 +59,8 @@ def add_expense():
     amount = data["amount"]
     if not isinstance(amount, (int, float)) or isinstance(amount, bool):
         return jsonify({"error": "amount must be a number"}), 400
+    if amount < 0:
+        return jsonify({"error": "amount must be a positive number"}), 400
     category = data.get("category", "other")
     if category not in VALID_CATEGORIES:
         return jsonify({"error": f"category must be one of {VALID_CATEGORIES}"}), 400
